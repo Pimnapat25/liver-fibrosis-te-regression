@@ -1,0 +1,42 @@
+# DenseNet121 initialised from RadImageNet weights + view MLP, plain L1.
+# RadImageNet weights are not included: download them from the RadImageNet project
+# and set model.weights to the local DenseNet121.pt path.
+seed: 42
+model_type: cnn
+out_dir: outputs/cnn_radimagenet_densenet121
+
+data:
+  train_csv: data/train.csv
+  test_csv: data/test_submission.csv
+  image_dir: data/images
+  views: [Intercostal, Subcostal_hepatic_vein, Liver/RK]
+  stages: [F0-1, F2, F3, F4]
+  tabular: [view]
+  val_fraction: 0.2
+  oversample: max
+
+image:
+  size: 224
+  gamma: null
+  hist_eq: false
+  augment: {rotation: 10, translate: 0.02, scale: 0.02, hflip: 0.5, color_jitter: 0.1}
+
+model:
+  backbone: densenet121
+  weights: checkpoints/RadImageNet_pytorch/DenseNet121.pt
+  tab_hidden: [32, 16]
+  tab_dropout: 0.2
+  head_hidden: [256]
+  head_dropout: 0.3
+
+train:
+  epochs: 10
+  batch_size: 32
+  num_workers: 4
+  loss: l1
+  lr: 1.0e-4
+  freeze_epochs: 0
+  unfrozen_prefixes: null
+  finetune_lr: 1.0e-4
+  plateau_patience: 3
+  select_metric: mae

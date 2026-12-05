@@ -1,0 +1,26 @@
+liver-fibrosis-te-regression
+Copyright (c) 2026 Pimnapat Koovuthyakorn (MIT, see LICENSE)
+
+src/liver_te/medgemma/train.py follows the structure of Google's
+"Fine-tune MedGemma with Hugging Face" notebook
+(https://github.com/google-health/medgemma/blob/1e06f300a0141d628eb3929527375ae3ad7350d1/notebooks/fine_tune_with_hugging_face.ipynb):
+the label-masking collate function, the LoRA settings (r=16, alpha=16,
+dropout=0.05, target "all-linear") and the SFTConfig training arguments.
+That notebook carries the following notice:
+
+  Copyright 2025 Google LLC
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      https://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+MedGemma model weights are not included and are subject to Google's
+Health AI Developer Foundations terms of use.

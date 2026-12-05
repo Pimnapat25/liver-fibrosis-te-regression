@@ -1,0 +1,41 @@
+# ImageNet ResNet50 + one-hot view MLP (ported from the team's best CNN notebook),
+# with the leak fixed: split by subject first, then oversample the train split only.
+seed: 42
+model_type: cnn
+out_dir: outputs/cnn_resnet50
+
+data:
+  train_csv: data/train.csv
+  test_csv: data/test_submission.csv
+  image_dir: data/images
+  views: [Intercostal, Subcostal_hepatic_vein, Liver/RK]
+  stages: [F0-1, F2, F3, F4]   # rows with other stage values ("-") are dropped
+  tabular: [view]
+  val_fraction: 0.2
+  oversample: max              # every stage up to the largest stage count, train split only
+
+image:
+  size: 224
+  gamma: null
+  hist_eq: false
+  augment: {rotation: 10, translate: 0.02, scale: 0.02, hflip: 0.5, color_jitter: 0.0}
+
+model:
+  backbone: resnet50
+  weights: imagenet
+  tab_hidden: [32, 16]
+  tab_dropout: 0.1
+  head_hidden: [256, 128]
+  head_dropout: 0.1
+
+train:
+  epochs: 30
+  batch_size: 32
+  num_workers: 4
+  loss: weighted_l1
+  lr: 3.0e-5
+  freeze_epochs: 5             # first 5 epochs: only backbone layer4 + heads train
+  unfrozen_prefixes: [layer4]
+  finetune_lr: 1.0e-5          # then the whole backbone trains at this lr
+  plateau_patience: 5
+  select_metric: wmae_stage
