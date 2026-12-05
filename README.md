@@ -1,6 +1,6 @@
 # Liver stiffness (TE, kPa) regression from elastography ultrasound
 
-CU Liver Fibrosis Severity Prediction, Super AI Engineer Season 5 (Kaggle community competition by Chulalongkorn University and AIAT), May 2025. Team result: 2nd Runner-up. Team project; this repo is a clean rewrite of the experiments in my folder. My part: [TODO: confirm which CNN experiments were mine; the MedGemma LoRA runs were mine].
+CU Liver Fibrosis Severity Prediction, Super AI Engineer Season 5 (Kaggle community competition by Chulalongkorn University and AIAT), May 2025. Team result: 2nd Runner-up. Team project; this repo is a clean rewrite of the experiments in my folder. My part: the experiments in this repo (the CNN regressors and the MedGemma LoRA runs); the teammate's per-view RadImageNet model is not included.
 
 ## Question
 
@@ -30,13 +30,13 @@ Two families were tried.
 
 **MedGemma LoRA** (`src/liver_te/medgemma/`, config `medgemma_lora.yaml`): treat the task as visual question answering. `google/medgemma-4b-it` gets the image plus a prompt with view and stage and is trained to answer `<output><te_kpa>7.4</te_kpa></output>`. LoRA (r 16, alpha 16, dropout 0.05) on all linear layers of the language model with TRL's `SFTTrainer`; padding and image tokens are masked out of the loss. Effective batch 4 (1 x 4 accumulation), lr 2e-4, linear schedule, 3% warmup, bf16, gradient checkpointing. Stages smaller than the second-largest are oversampled up to it in the train split. Runs I did: 4-bit NF4 base, plain-sentence prompt, 10 epochs; then bf16 base, XML prompt, vision tower frozen, 3 epochs (the shipped config). An image-only variant (no text context, LoRA r 32) was also started.
 
-The local metric was WMAE. Two versions appear in the notebooks and both are in `metrics.py`: weights 1 / (stage frequency), and weights 1 / y_true. The official definition is [TODO: confirm the competition's WMAE weighting].
+The local metric was WMAE. Two versions appear in the notebooks and both are in `metrics.py`: weights 1 / (stage frequency), and weights 1 / y_true. The competition's official weighting is not recorded in my notebooks.
 
 ## Results
 
 | metric | test set | baseline | mine |
 |---|---|---|---|
-| WMAE | competition leaderboard | [TODO: baseline leaderboard score] | [TODO: official leaderboard score] |
+| WMAE | competition hidden test | not recorded | not recorded (team placed 2nd Runner-up) |
 
 Team placement: 2nd Runner-up. No validation numbers are reported here: the CNN runs used a split that leaks (below), and the MedGemma runs finished training but no error metric was computed on the generated answers. This repo has not been rerun on the real data.
 
